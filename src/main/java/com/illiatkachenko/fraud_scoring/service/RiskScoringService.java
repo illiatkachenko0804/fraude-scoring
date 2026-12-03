@@ -9,14 +9,18 @@ import com.illiatkachenko.fraud_scoring.api.TransactionEvaluateResponse;
 import com.illiatkachenko.fraud_scoring.domain.RiskRule;
 import com.illiatkachenko.fraud_scoring.domain.RuleResult;
 import com.illiatkachenko.fraud_scoring.domain.Verdict;
+import com.illiatkachenko.fraud_scoring.repository.RiskAuditRepository;
+
 
 @Service 
 public class RiskScoringService{
 
     private final List<RiskRule> rules;
+    private final RiskAuditRepository riskAuditRepository;
 
-    public RiskScoringService(List<RiskRule> rules) {
+    public RiskScoringService(List<RiskRule> rules, RiskAuditRepository riskAuditRepository) {
         this.rules = rules;
+        this.riskAuditRepository = riskAuditRepository;
     }
 
     public TransactionEvaluateResponse evaluate(TransactionEvaluateRequest transaction) {
@@ -33,7 +37,9 @@ public class RiskScoringService{
 
         int riskScore = Math.min(Math.max(totalScore, 0), 100);
         Verdict verdict = riskScore >= 70 ? Verdict.BLOCK : riskScore >= 40 ? Verdict.CHALLENGE : Verdict.APPROVE;
-        return new TransactionEvaluateResponse(verdict, riskScore, reasons);
+        TransactionEvaluateResponse response =  new TransactionEvaluateResponse(verdict, riskScore, reasons);
+        riskAuditRepository.save(transaction, response);
+        return response;
     }
 
     
