@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 
+/**
+ * REST endpoint for querying a user's historical risk evaluations.
+ */
 @RestController 
 @RequestMapping("/api/v1/users")
 public class UserRiskHistoryController {

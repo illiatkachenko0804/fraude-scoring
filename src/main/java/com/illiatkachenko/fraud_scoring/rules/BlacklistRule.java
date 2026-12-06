@@ -7,6 +7,9 @@ import com.illiatkachenko.fraud_scoring.domain.RiskRule;
 import com.illiatkachenko.fraud_scoring.domain.RuleResult;
 import com.illiatkachenko.fraud_scoring.repository.BlacklistRepository;
 
+/**
+ * Flags transactions whose merchant appears in the PostgreSQL merchant blacklist (+80 points).
+ */
 @Component 
 public class BlacklistRule implements RiskRule {
 

@@ -16,6 +16,9 @@ import com.illiatkachenko.fraud_scoring.api.TransactionEvaluateRequest;
 import com.illiatkachenko.fraud_scoring.api.TransactionEvaluateResponse;
 import com.illiatkachenko.fraud_scoring.domain.Verdict;
 
+/**
+ * Persists and queries transaction evaluation audit logs in PostgreSQL via jOOQ.
+ */
 @Repository
 public class RiskAuditRepository {
     private final DSLContext dsl;
@@ -24,6 +27,7 @@ public class RiskAuditRepository {
         this.dsl = dsl;
     }
 
+    /** Returns a user's evaluation history ordered newest-first. */
     public List<RiskHistoryItem> findByUserId(String userId) {
         return dsl.selectFrom(RISK_AUDIT_LOG)
                 .where(RISK_AUDIT_LOG.USER_ID.eq(userId))
@@ -50,6 +54,10 @@ public class RiskAuditRepository {
                 .execute();
     }
 
+    /**
+     * Computes the user's historical average spend in the given currency,
+     * excluding previously blocked transactions so fraud attempts do not skew the baseline.
+     */
     public Optional<BigDecimal> findAverageAmount(String userId, String currency) {
         return Optional.ofNullable(
                 dsl.select(DSL.avg(RISK_AUDIT_LOG.AMOUNT))

@@ -6,6 +6,9 @@ import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
 import static com.illiatkachenko.fraud_scoring.jooq.Tables.BLACKLISTED_MERCHANTS;
 
+/**
+ * Queries sanctioned and high-risk merchants stored in PostgreSQL via jOOQ.
+ */
 @Repository 
 public class BlacklistRepository {
     private final DSLContext dsl;

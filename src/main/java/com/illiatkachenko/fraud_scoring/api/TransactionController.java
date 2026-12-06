@@ -8,6 +8,9 @@ import com.illiatkachenko.fraud_scoring.service.RiskScoringService;
 
 import jakarta.validation.Valid;
 
+/**
+ * REST endpoint for real-time transaction fraud and risk evaluation.
+ */
 @RestController
 @RequestMapping("/api/v1/transactions")
 public class TransactionController {

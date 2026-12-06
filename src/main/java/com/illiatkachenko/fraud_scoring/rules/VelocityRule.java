@@ -8,6 +8,10 @@ import com.illiatkachenko.fraud_scoring.domain.RuleResult;
 import com.illiatkachenko.fraud_scoring.domain.VelocityCounts;
 import com.illiatkachenko.fraud_scoring.repository.VelocityRepository;
 
+/**
+ * Flags high-frequency transaction bursts using Redis sliding-window counts
+ * ({@code > 5} in 1 minute or {@code > 20} in 1 hour).
+ */
 @Component
 public class VelocityRule implements RiskRule {
 

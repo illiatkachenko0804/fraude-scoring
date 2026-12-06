@@ -10,6 +10,10 @@ import com.illiatkachenko.fraud_scoring.domain.RiskRule;
 import com.illiatkachenko.fraud_scoring.domain.RuleResult;
 import com.illiatkachenko.fraud_scoring.repository.RiskAuditRepository;
 
+/**
+ * Flags transactions that deviate sharply from the user's historical average in the same currency
+ * ({@code >= 3x} for high anomaly, {@code >= 10x} for extreme anomaly), or {@code > 5000} for new users.
+ */
 @Component
 public class AmountAnomalyRule implements RiskRule {
 

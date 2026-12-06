@@ -10,6 +10,9 @@ import org.springframework.stereotype.Repository;
 
 import com.illiatkachenko.fraud_scoring.domain.VelocityCounts;
 
+/**
+ * Tracks per-user transaction timestamps in Redis using a sliding-window Sorted Set ({@code ZSET}).
+ */
 @Repository 
 public class VelocityRepository {
 
@@ -19,6 +22,10 @@ public class VelocityRepository {
         this.redisTemplate = redisTemplate;
     }
 
+    /**
+     * Prunes entries older than 1 hour, records this transaction using a unique UUID member
+     * (preventing same-millisecond overwrites), and counts events in the last 1m and 1h windows.
+     */
     public VelocityCounts recordAndCount(String userID, Instant timestamp){
         String key = "velocity:" + userID;
         long nowMs = timestamp.toEpochMilli();
