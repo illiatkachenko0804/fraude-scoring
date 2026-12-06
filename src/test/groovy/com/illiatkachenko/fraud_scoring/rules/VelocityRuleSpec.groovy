@@ -1,9 +1,8 @@
 package com.illiatkachenko.fraud_scoring.rules
 
 import com.illiatkachenko.fraud_scoring.api.TransactionEvaluateRequest
-import com.illiatkachenko.fraud_scoring.repository.VelocityRepository
 import com.illiatkachenko.fraud_scoring.domain.VelocityCounts
-
+import com.illiatkachenko.fraud_scoring.repository.VelocityRepository
 
 import java.time.Instant
 

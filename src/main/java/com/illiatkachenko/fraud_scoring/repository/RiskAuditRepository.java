@@ -2,10 +2,13 @@ package com.illiatkachenko.fraud_scoring.repository;
 
 import static com.illiatkachenko.fraud_scoring.jooq.Tables.RISK_AUDIT_LOG;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 import org.jooq.DSLContext;
+import org.jooq.impl.DSL;
 import org.springframework.stereotype.Repository;
 
 import com.illiatkachenko.fraud_scoring.api.RiskHistoryItem;
@@ -45,6 +48,16 @@ public class RiskAuditRepository {
                 .set(RISK_AUDIT_LOG.VERDICT, response.verdict().name())
                 .set(RISK_AUDIT_LOG.REASONS, String.join(",", response.reasons()))
                 .execute();
+    }
+
+    public Optional<BigDecimal> findAverageAmount(String userId, String currency) {
+        return Optional.ofNullable(
+                dsl.select(DSL.avg(RISK_AUDIT_LOG.AMOUNT))
+                        .from(RISK_AUDIT_LOG)
+                        .where(RISK_AUDIT_LOG.USER_ID.eq(userId)
+                                .and(RISK_AUDIT_LOG.CURRENCY.eq(currency))
+                                .and(RISK_AUDIT_LOG.VERDICT.ne(Verdict.BLOCK.name())))
+                        .fetchOne(0, BigDecimal.class));
     }
 
 }
