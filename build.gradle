@@ -35,6 +35,8 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testImplementation 'org.spockframework:spock-core'
 	testImplementation 'org.spockframework:spock-spring'
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation 'org.testcontainers:testcontainers-postgresql'
 
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
@@ -83,5 +85,6 @@ tasks.named('test') {
 	useJUnitPlatform()
 	testLogging {
 		events "passed", "skipped", "failed"
+        showStandardStreams = true
 	}
 }
